@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/G2fYK5PD/T-Folio.png">
+  <meta name="description" content="แผนการจัดกิจกรรมแนะแนวออนไลน์ แพลตฟอร์ม HONGSON THE ONE สำหรับครูแนะแนวและนักเรียน">
+  <title>แผนการจัดกิจกรรมแนะแนวออนไลน์ | HONGSON THE ONE</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&family=Sarabun:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- SweetAlert2 (Popup สวยๆ) -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #ffe4e6;
+      background-image: radial-gradient(#fda4af 0.5px, transparent 0.5px), radial-gradient(#fda4af 0.5px, #ffe4e6 0.5px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .font-prompt {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 0;
+      background: #f43f5e;
+      color: #ffffff;
+      padding: 8px 16px;
+      z-index: 9999;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 0 0 4px 0;
+      transition: top 0.15s ease;
+    }
+
+    .skip-link:focus {
+      top: 0;
+      outline: 3px solid #be123c;
+    }
+
+    /* Print Custom Form Styles */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+        padding: 0 !important;
+        background-image: none !important;
+      }
+
+      .print-container {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+
+      input,
+      textarea,
+      select {
+        border: none !important;
+        border-bottom: 1px solid #000000 !important;
+        background: transparent !important;
+      }
+
+      .obs-row {
+        page-break-inside: avoid !important;
+      }
+    }
+
+    /* Falling Cookie Canvas styles */
+    #cookie-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body class="text-gray-800 pb-20">
+
+  <!-- SKIP TO CONTENT -->
+  <a href="#main-content" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- FALLING COOKIES CANVAS -->
+  <canvas id="cookie-canvas"></canvas>
+
+  <!-- ==========================================
+       NAVBAR (Pink theme)
+       ========================================== -->
+  <nav class="bg-rose-600 text-white p-4 shadow-md sticky top-0 z-50 no-print" aria-label="แถบนำทางหลัก">
+    <div class="container mx-auto max-w-5xl flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img src="https://i.postimg.cc/G2fYK5PD/T-Folio.png" alt="T-Folio Logo" class="h-8 w-auto object-contain" id="nav-logo">
+        <div>
+          <span class="font-bold text-lg font-prompt block leading-tight" id="nav-platform">HONGSON THE ONE</span>
+          <span class="text-xs text-rose-100" id="nav-plan">Digital Guidance Plan</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggle-cookies" class="bg-rose-700 hover:bg-rose-800 text-xs px-3 py-1.5 rounded-full text-white font-semibold transition-colors flex items-center gap-1">
+          <span id="cookie-status-emoji">🍪</span> <span id="cookie-status-text">หยุดคุกกี้ดิ้น</span>
+        </button>
+        <span class="text-xs bg-rose-700 px-3 py-1.5 rounded-full text-rose-100 font-semibold border border-rose-500">วิชาแนะแนว</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       MAIN CONTAINER
+       ========================================== -->
+  <div class="container mx-auto max-w-5xl p-4 md:p-8 my-6 bg-white/95 backdrop-blur shadow-xl rounded-2xl border border-pink-200 print-container relative z-20">
+
+    <!-- HEADER / HERO -->
+    <header class="border-b-4 border-rose-400 pb-6 mb-8" aria-label="ข้อมูลหัวข้อแผนจัดการเรียนรู้">
+      <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-bold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-full uppercase tracking-wide">กิจกรรมพัฒนาผู้เรียน</span>
+            <span class="text-xs font-bold bg-pink-100 text-pink-800 px-2.5 py-1 rounded-full uppercase tracking-wide">กิจกรรมแนะแนว</span>
+          </div>
+          <h1 class="text-3xl font-bold text-gray-900 font-prompt" id="plan-title">แผนการจัดกิจกรรมแนะแนวออนไลน์</h1>
+          <p class="text-xl text-rose-600 font-semibold mt-2 leading-relaxed" id="plan-subtitle">
+            การค้นพบเป้าหมายและการทำงานเป็นทีมในศตวรรษที่ 21
+          </p>
+          <p class="text-gray-500 text-sm mt-1">
+            "เพราะทุกคนต่างมีคุกกี้ชิ้นพิเศษในแบบตัวเอง มาร่วมจับมือกันอบความฝันให้เป็นจริงและแบ่งปันการทำงานร่วมกัน!"
+          </p>
+
+          <!-- GUIDANCE DOMAINS WEIGHTS -->
+          <div class="flex flex-wrap gap-2 mt-4" aria-label="สัดส่วนขอบข่ายงานแนะแนว">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-pink-50 text-pink-800 border border-pink-200 px-3 py-1 rounded-full">
+              <i class="fa-solid fa-graduation-cap text-pink-500"></i> ด้านการศึกษา: พัฒนาศักยภาพการเรียนรู้
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full">
+              <i class="fa-solid fa-briefcase text-amber-500"></i> ด้านอาชีพ: ค้นพบเป้าหมายชีวิตและอนาคต
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200 px-3 py-1 rounded-full">
+              <i class="fa-solid fa-users text-rose-500"></i> ด้านส่วนตัวและสังคม: การทำงานร่วมกันเป็นทีม
+            </span>
+          </div>
+        </div>
+
+        <!-- Teacher & Metadata Card -->
+        <div class="bg-rose-50 p-5 rounded-xl border border-rose-100 min-w-[280px] shadow-sm w-full md:w-auto">
+          <div class="flex items-center gap-3 mb-3 border-b border-rose-200 pb-2">
+            <div class="bg-rose-600 text-white w-8 h-8 rounded-full flex items-center justify-center shadow-md">
+              <i class="fa-solid fa-cookie-bite"></i>
+            </div>
+            <div>
+              <p class="text-xs text-rose-500 uppercase tracking-wider font-semibold">ครูผู้สอนแนะแนว</p>
+              <p class="font-bold text-rose-950" id="meta-teacher">นายวัชรพล ศรีราช</p>
+            </div>
+          </div>
+          <div class="space-y-2 text-sm text-gray-700">
+            <p class="flex justify-between gap-4"><span><i class="fa-solid fa-school mr-2 text-rose-500"></i>โรงเรียน:</span> <span class="font-bold text-right" id="meta-school">พญาลอวิทยาคม</span></p>
+            <p class="flex justify-between gap-4"><span><i class="fa-solid fa-layer-group mr-2 text-rose-500"></i>ระดับชั้น:</span> <span class="font-bold text-right text-rose-700" id="meta-grade">มัธยมศึกษาปีที่ 3</span></p>
+            <p class="flex justify-between gap-4"><span><i class="fa-solid fa-calendar-days mr-2 text-rose-500"></i>ปีการศึกษา:</span> <span class="font-bold text-right" id="meta-year">2569</span></p>
+            <p class="flex justify-between gap-4"><span><i class="fa-solid fa-users mr-2 text-rose-500"></i>จำนวนนักเรียน:</span> <span class="font-bold text-right" id="meta-students">40 คน</span></p>
+            <p class="flex justify-between gap-4"><span><i class="fa-regular fa-clock mr-2 text-rose-500"></i>ระยะเวลาเรียน:</span> <span class="font-bold text-right text-rose-700" id="meta-duration">1 คาบ (60 นาที)</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Panel & Links -->
+      <div class="mt-6 p-4 bg-gradient-to-r from-rose-500 to-pink-600 rounded-xl text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 no-print">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🍪</div>
+          <div>
+            <h4 class="font-bold font-prompt text-lg">ชุดเครื่องมือแนะแนวออนไลน์เชิงรุก</h4>
+            <p class="text-xs text-rose-100">ผสานพลังเทคโนโลยีดิจิทัล ค้นหาเป้าหมายและหล่อหลอมทักษะศตวรรษที่ 21</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 w-full md:w-auto">
+          <button onclick="window.print()" class="flex-1 md:flex-initial bg-white hover:bg-rose-50 text-rose-700 px-4 py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-sm">
+            <i class="fa-solid fa-print"></i> พิมพ์แผนกิจกรรม
+          </button>
+          <button onclick="scrollToSection('evaluation-section')" class="flex-1 md:flex-initial bg-rose-700 hover:bg-rose-800 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-sm">
+            <i class="fa-solid fa-clipboard-check"></i> บันทึกผลการนิเทศ
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT BODY -->
+    <main id="main-content" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- LEFT 2 COLS: LESSON CONTENT -->
+      <div class="lg:col-span-2 space-y-8">
+
+        <!-- 1. คอนเซปต์และแกนความต้องการเชิงประจักษ์ -->
+        <section aria-labelledby="concept-heading" class="bg-gradient-to-br from-white to-pink-50/30 p-6 rounded-xl border border-pink-100">
+          <h3 id="concept-heading" class="text-xl font-bold text-gray-900 font-prompt flex items-center gap-2 border-b border-pink-200 pb-3 mb-4">
+            <i class="fa-solid fa-compass text-rose-500"></i>
+            1. ที่มาและความต้องการของเยาวชนพญาลอวิทยาคม
+          </h3>
+          <p class="text-gray-700 leading-relaxed text-justify indent-8">
+            นักเรียนระดับชั้นมัธยมศึกษาปีที่ 3 โรงเรียนพญาลอวิทยาคม อยู่ในช่วงรอยต่อที่สำคัญยิ่งของการตัดสินใจเลือกเส้นทางการศึกษาต่อและการวางแผนอาชีพในอนาคต ท่ามกลางการเปลี่ยนแปลงที่รวดเร็วของศตวรรษที่ 21 การค้นพบเป้าหมายที่แท้จริงของตนเองและการสร้างทักษะการทำงานร่วมกับผู้อื่น (Teamwork) จึงเป็นหัวใจหลักที่จะช่วยให้นักเรียนสามารถปรับตัว ขับเคลื่อนเป้าหมายอย่างมีทิศทาง และสร้างสรรค์ความสำเร็จร่วมกับผู้อื่นในสังคมได้อย่างเข้มแข็ง
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="bg-white p-3.5 rounded-lg border border-pink-100 shadow-sm">
+              <span class="text-xs font-bold text-rose-600 block mb-1">🎯 การค้นพบเป้าหมาย (Goal Discovery)</span>
+              <p class="text-xs text-gray-600">จุดประกายความฝัน รู้จักความถนัด และเชื่อมโยงความสนใจของตนเองเข้าสู่อาชีพและเป้าหมายการศึกษาระดับ ม.ปลาย</p>
+            </div>
+            <div class="bg-white p-3.5 rounded-lg border border-pink-100 shadow-sm">
+              <span class="text-xs font-bold text-rose-600 block mb-1">🤝 ทักษะการทำงานเป็นทีม (Team Collaboration)</span>
+              <p class="text-xs text-gray-600">เรียนรู้การแบ่งบทบาทหน้าที่ การยอมรับความแตกต่าง และการประสานงานด้วยกระบวนการสื่อสารเชิงบวก</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. มาตรฐานการแนะแนวและตัวชี้วัด -->
+        <section aria-labelledby="standards-heading">
+          <h3 id="standards-heading" class="text-xl font-bold text-gray-900 font-prompt flex items-center gap-2 border-b border-pink-200 pb-3 mb-4">
+            <i class="fa-solid fa-certificate text-rose-500"></i>
+            2. มาตรฐานและสมรรถนะแนะแนวทางการเรียนรู้
+          </h3>
+          <div class="space-y-3">
+            <div class="p-4 bg-rose-50/50 rounded-xl border border-rose-100">
+              <h4 class="font-bold text-rose-850 font-prompt text-sm flex items-center gap-2">
+                <span class="bg-rose-600 text-white w-5 h-5 rounded-full text-xs flex items-center justify-center">1</span>
+                สมรรถนะหลักของแผนกิจกรรม
+              </h4>
+              <ul class="list-disc pl-5 mt-2 space-y-1 text-sm text-gray-700">
+                <li>การรู้จัก เข้าใจ และตระหนักรู้ในคุณค่าของตนเองและผู้อื่น</li>
+                <li>ความสามารถในการวางเป้าหมายและสร้างความยืดหยุ่นในการแก้ปัญหาชีวิต</li>
+                <li>ความเข้าใจและการบริหารจัดการความขัดแย้งผ่านการร่วมมือกันทำงาน</li>
+              </ul>
+            </div>
+            <div class="p-4 bg-rose-50/50 rounded-xl border border-rose-100">
+              <h4 class="font-bold text-rose-850 font-prompt text-sm flex items-center gap-2">
+                <span class="bg-rose-600 text-white w-5 h-5 rounded-full text-xs flex items-center justify-center">2</span>
+                จุดประสงค์การเรียนรู้ (Behavioral Objectives)
+              </h4>
+              <ul class="list-disc pl-5 mt-2 space-y-1 text-sm text-gray-700">
+                <li><strong>ด้านความรู้ (K):</strong> อธิบายองค์ประกอบของทักษะการทำงานเป็นทีมและวิธีการกำหนดเป้าหมายที่มีประสิทธิภาพได้</li>
+                <li><strong>ด้านทักษะกระบวนการ (P):</strong> ออกแบบขั้นตอนความฝันและปฏิบัติกิจกรรมร่วมกับเพื่อนในทีมผ่านบทบาทสมมติได้อย่างเป็นระบบ</li>
+                <li><strong>ด้านเจตคติ (A):</strong> ตระหนักถึงคุณค่าของการรับฟังเพื่อนร่วมงานและมีเจตคติที่ดีต่อการทำงานเป็นทีม</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ลำดับขั้นตอนกิจกรรม (Interactive & Digital Lesson Steps) -->
+        <section aria-labelledby="steps-heading">
+          <div class="flex justify-between items-center border-b border-pink-200 pb-3 mb-4">
+            <h3 id="steps-heading" class="text-xl font-bold text-gray-900 font-prompt flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-rose-500"></i>
+              3. ขั้นตอนการจัดกิจกรรมเชิงปฏิบัติการ (คุกกี้แห่งการเติบโต)
+            </h3>
+            <span class="text-xs bg-rose-100 text-rose-800 font-bold px-3 py-1 rounded-full no-print">ติ๊กเมื่อจบแต่ละขั้น</span>
+          </div>
+
+          <div class="space-y-6">
+            <!-- STEP 1 -->
+            <div class="relative pl-8 border-l-2 border-rose-300 pb-4 step-card" data-step="1">
+              <div class="absolute -left-3.5 top-0 bg-rose-500 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm shadow">
+                1
+              </div>
+              <div class="bg-white p-5 rounded-xl border border-pink-100 shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-2 gap-2">
+                  <h4 class="font-bold text-gray-950 font-prompt text-base">ขั้นนำ: ปลุกสัญชาตญาณ - อุ่นเตาอบความคิด (10 นาที)</h4>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded">กิจกรรม: อุ่นเตาอบเป้าหมาย</span>
+                    <input type="checkbox" class="w-5 h-5 text-rose-600 border-gray-300 rounded focus:ring-rose-500 no-print step-checkbox">
+                  </div>
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                  ครูชวนคิดผ่านคำถามชวนสนุก: "ถ้าเราทุกคนเปรียบเสมือนส่วนผสมของคุกกี้ที่กำลังจะถูกส่งเข้าไปอบในเตาอบแห่งอนาคต คุณคิดว่าส่วนผสมหลักของคุณคืออะไรที่จะทำให้คุกกี้ชิ้นนี้น่ากินที่สุด?" จากนั้นเปิดโอกาสให้นักเรียนแชร์แนวคิดและโหวตเป้าหมายที่อยากสำเร็จมากที่สุดในศตวรรษที่ 21 ผ่านกระดานออนไลน์
+                </p>
+                <div class="bg-rose-50 p-3 rounded-lg text-xs text-rose-900 flex items-start gap-2">
+                  <i class="fa-solid fa-lightbulb mt-0.5 text-rose-500"></i>
+                  <span><strong>คำแนะนำสำหรับครู:</strong> เน้นสร้างบรรยากาศที่เป็นกันเองแบบคาเฟ่คุกกี้แสนหวาน เพื่อคลายความตึงเครียดและกระตุ้นการมีส่วนร่วมของเยาวชน ม.3</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="relative pl-8 border-l-2 border-rose-300 pb-4 step-card" data-step="2">
+              <div class="absolute -left-3.5 top-0 bg-rose-500 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm shadow">
+                2
+              </div>
+              <div class="bg-white p-5 rounded-xl border border-pink-100 shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-2 gap-2">
+                  <h4 class="font-bold text-gray-950 font-prompt text-base">ขั้นสอน: ลงมือปั้น - คุกกี้ท้าทายภารกิจศตวรรษที่ 21 (35 นาที)</h4>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded">กิจกรรม: บอร์ดอบเป้าหมายรวมพลัง</span>
+                    <input type="checkbox" class="w-5 h-5 text-rose-600 border-gray-300 rounded focus:ring-rose-500 no-print step-checkbox">
+                  </div>
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                  แบ่งกลุ่มนักเรียน (กลุ่มละ 5-6 คน) สวมบทบาทเป็นทีมพัฒนาธุรกิจคุกกี้ในโลกอนาคต โดยแต่ละคนในกลุ่มต้องจับสลากเลือกหน้าที่ตามสมรรถนะในศตวรรษที่ 21 เช่น ฝ่ายออกแบบสร้างสรรค์ (Creative/Targeting), ฝ่ายตรวจสอบความถูกต้อง (Critical Thinking), ฝ่ายประสานความร่วมมือ (Collaboration) และฝ่ายนำเสนอความฝัน (Communication) จากนั้นร่วมมือกันออกแบบโมเดลความสำเร็จหรือแนวทางแก้ปัญหาทางเทคโนโลยีและสังคมในศตวรรษที่ 21 ลงในกระดาษสรุปหรือแพลตฟอร์มออนไลน์
+                </p>
+                <div class="bg-rose-50 p-3 rounded-lg text-xs text-rose-900 flex items-start gap-2">
+                  <i class="fa-solid fa-users-gear mt-0.5 text-rose-500"></i>
+                  <span><strong>ข้อสังเกตพฤติกรรม:</strong> สังเกตบทบาทของสมาชิกภายในกลุ่มว่ามีการแลกเปลี่ยนและช่วยเหลือกันอย่างทั่วถึง หรือมีภาวะนำร่วมในกระบวนการทำงานอย่างไร</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="relative pl-8 border-l-2 border-rose-300 pb-4 step-card" data-step="3">
+              <div class="absolute -left-3.5 top-0 bg-rose-500 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm shadow">
+                3
+              </div>
+              <div class="bg-white p-5 rounded-xl border border-pink-100 shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-2 gap-2">
+                  <h4 class="font-bold text-gray-950 font-prompt text-base">ขั้นสรุป: ออกจากเตาอบ - ตกแต่งชิ้นงานสะท้อนเป้าหมาย (15 นาที)</h4>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs bg-pink-100 text-pink-800 font-semibold px-2 py-0.5 rounded">กิจกรรม: กล่องสะท้อนคุณค่าคุ้กกี้ดิ้นได้</span>
+                    <input type="checkbox" class="w-5 h-5 text-rose-600 border-gray-300 rounded focus:ring-rose-500 no-print step-checkbox">
+                  </div>
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                  ตัวแทนของแต่ละกลุ่มสลับสับเปลี่ยนนำเสนอผลงานไอเดียคุกกี้แห่งการทำงานเป็นทีมผ่านมุมมองความสำเร็จร่วมกัน จากนั้นครูสรุปบทเรียนและให้นักเรียนทุกคนบันทึกประเด็นสำคัญ: "สิ่งที่ตนเองค้นพบในวันนี้" และ "ทักษะที่เราจะใช้ช่วยเหลือกลุ่มต่อไปในอนาคต" เพื่อประเมินความพึงพอใจและพัฒนาการ
+                </p>
+                <div class="bg-rose-50 p-3 rounded-lg text-xs text-rose-900 flex items-start gap-2">
+                  <i class="fa-solid fa-circle-check mt-0.5 text-rose-500"></i>
+                  <span><strong>การประเมินตนเอง:</strong> นักเรียนสะท้อนแนวทางการค้นพบเส้นทางอนาคต ม.3 เพื่อความตระหนักรู้ร่วมกันในห้องเรียนดิจิทัล</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. สื่อและนวัตกรรมการแนะแนวดิจิทัล -->
+        <section aria-labelledby="materials-heading" class="bg-gradient-to-tr from-pink-50/20 to-rose-50/20 p-6 rounded-xl border border-rose-100">
+          <h3 id="materials-heading" class="text-xl font-bold text-gray-900 font-prompt flex items-center gap-2 border-b border-pink-200 pb-3 mb-4">
+            <i class="fa-solid fa-laptop-code text-rose-500"></i>
+            4. สื่อ อุปกรณ์ และนวัตกรรมประกอบกิจกรรม
+          </h3>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-700">
+            <li class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-pink-100 shadow-xs">
+              <i class="fa-solid fa-gamepad text-rose-500"></i> แพลตฟอร์มระดมความเห็นบอร์ดออนไลน์ / สไลด์เรื่องเป้าหมาย
+            </li>
+            <li class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-pink-100 shadow-xs">
+              <i class="fa-solid fa-cookie text-rose-500"></i> แบบประเมินผลกิจกรรมแนะแนวดิจิทัล (ประมวลผลอัตโนมัติ)
+            </li>
+            <li class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-pink-100 shadow-xs">
+              <i class="fa-solid fa-stopwatch text-rose-500"></i> เครื่องจับเวลาแนะแนวเชิงปฏิบัติการประจำคาบ (HONGSON THE ONE)
+            </li>
+            <li class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-pink-100 shadow-xs">
+              <i class="fa-solid fa-file-circle-check text-rose-500"></i> ระบบบันทึกสะท้อนคิดครูผู้สอนและหัวหน้างานนิเทศแนะแนว
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COL: CONTROLS, DYNAMIC TIMER, AND INTERACTIVE MODULES -->
+      <div class="space-y-8 no-print">
+
+        <!-- TIMING CONTROL & REALTIME TIMER CARD -->
+        <section aria-label="แถบควบคุมเวลาและการบริหารจัดการคาบเรียน" class="bg-gradient-to-br from-rose-500 to-pink-600 text-white p-6 rounded-2xl shadow-lg border border-rose-400 relative overflow-hidden">
+          <div class="absolute right-[-10px] bottom-[-10px] opacity-10 text-9xl">
+            <i class="fa-solid fa-cookie-bite"></i>
+          </div>
+          <h3 class="font-bold text-lg font-prompt mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-stopwatch text-white"></i> ตัวจับเวลาแนะแนวเชิงปฏิบัติการ
+          </h3>
+          <p class="text-xs text-rose-100 mb-4">ปรับการทำงานให้เหมาะสมกับคาบเรียนแนะแนว 50, 60 หรือ 100 นาที</p>
+
+          <!-- Timeline Presets Slider -->
+          <div class="mb-5 bg-rose-700/50 p-3.5 rounded-xl border border-rose-500/50">
+            <label for="time-slider" class="text-xs font-semibold block mb-2 flex justify-between">
+              <span>เลือกตั้งเวลา (นาที)</span>
+              <span id="slider-val" class="font-bold bg-white text-rose-700 px-2 py-0.5 rounded-full text-[11px]">60 นาที</span>
+            </label>
+            <input type="range" id="time-slider" min="50" max="100" step="10" value="60" class="w-full h-2 bg-rose-300 rounded-lg appearance-none cursor-pointer accent-white">
+            <div class="flex justify-between text-[10px] text-rose-200 mt-2">
+              <span>50 น. (ประถม/มัธยมต้น)</span>
+              <span>60 น. (มาตรฐาน)</span>
+              <span>100 น. (กิจกรรมพิเศษ)</span>
+            </div>
+          </div>
+
+          <!-- Digital Timer Display -->
+          <div class="text-center py-4 bg-white/10 rounded-xl mb-4 border border-white/10">
+            <div id="timer-display" class="text-4xl md:text-5xl font-mono font-bold tracking-widest text-white drop-shadow-md">60:00</div>
+            <p id="timer-status" class="text-xs text-rose-200 mt-1 uppercase tracking-wide">เตรียมความพร้อมพร้อมจัดกิจกรรม</p>
+          </div>
+
+          <!-- Action Control Buttons -->
+          <div class="grid grid-cols-3 gap-2">
+            <button id="btn-start" onclick="startTimer()" class="bg-white hover:bg-rose-50 text-rose-700 py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-play"></i> เริ่ม
+            </button>
+            <button id="btn-pause" onclick="pauseTimer()" class="bg-rose-700 hover:bg-rose-800 text-white py-2.5 rounded-lg text-xs font-bold transition-all border border-rose-500 flex items-center justify-center gap-1.5" disabled>
+              <i class="fa-solid fa-pause"></i> หยุดชั่วคราว
+            </button>
+            <button id="btn-reset" onclick="resetTimer()" class="bg-rose-800 hover:bg-rose-900 text-rose-100 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-rotate-left"></i> รีเซ็ต
+            </button>
+          </div>
+        </section>
+
+        <!-- STUDENT INTERACTIVE REFLECTION ASSISTANT -->
+        <section aria-labelledby="assistant-heading" class="bg-white p-5 rounded-xl border border-pink-200 shadow-sm">
+          <h3 id="assistant-heading" class="text-sm font-bold text-gray-900 font-prompt flex items-center gap-2 border-b border-pink-100 pb-2 mb-3">
+            <i class="fa-solid fa-seedling text-rose-500"></i> AI กระตุ้นไอเดียสะท้อนเป้าหมายของนักเรียน
+          </h3>
+          <p class="text-xs text-gray-500 mb-3 leading-relaxed">กรอกแนวร่วมความชอบของทีมเพื่อรับข้อแนะนำคำพูดสร้างพลังใจเชิงบวกแนะแนว</p>
+          <div class="space-y-2.5">
+            <div>
+              <label for="concept-input" class="text-[11px] font-bold text-gray-600 block mb-1">เป้าหมายของทีมหรือความฝันส่วนใหญ่</label>
+              <input type="text" id="concept-input" placeholder="เช่น เป็นโปรแกรมเมอร์แอป, ค้าขายออนไลน์, อนุรักษ์ถิ่นฐาน" class="w-full p-2 border border-pink-200 rounded-lg text-xs focus:ring-1 focus:ring-rose-500 outline-none">
+            </div>
+            <button onclick="generateRefSuggestion()" class="w-full bg-pink-100 hover:bg-pink-200 text-pink-800 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-pink-600"></i> สร้างตัวอย่างสารสะท้อนคิดครู
+            </button>
+            <div id="ai-suggestion-box" class="bg-rose-50 p-3 rounded-lg text-xs text-rose-900 hidden leading-relaxed border border-rose-100">
+              <!-- Result goes here -->
+            </div>
+          </div>
+        </section>
+
+        <!-- WEB PLATFORM METRICS -->
+        <section aria-labelledby="metrics-heading" class="bg-white p-5 rounded-xl border border-pink-200 shadow-sm">
+          <h3 id="metrics-heading" class="text-sm font-bold text-gray-900 font-prompt flex items-center gap-2 border-b border-pink-100 pb-2 mb-3">
+            <i class="fa-solid fa-chart-line text-rose-500"></i> ตัวระบุผลสัมฤทธิ์ปลายคาบเรียน
+          </h3>
+          <div class="space-y-2">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-gray-600">สัดส่วนการมีส่วนร่วมของเยาวชน</span>
+                <span id="rate-part" class="font-semibold text-rose-600">95%</span>
+              </div>
+              <div class="w-full bg-pink-100 h-2 rounded-full overflow-hidden">
+                <div class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: 95%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-gray-600">ระดับการรับรู้และค้นพบเป้าหมาย</span>
+                <span id="rate-ach" class="font-semibold text-rose-600">90%</span>
+              </div>
+              <div class="w-full bg-pink-100 h-2 rounded-full overflow-hidden">
+                <div class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: 90%;"></div>
+              </div>
+            </div>
+            <p class="text-[10px] text-gray-400 text-center mt-2">*อ้างอิงจากแบบบันทึกประเมินผลสัมฤทธิ์ท้ายคาบ พญาลอวิทยาคม</p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ==========================================
+         EVALUATION AND SUPERVISORY SECTION (FORMS & CALCS)
+         ========================================== -->
+    <section id="evaluation-section" class="mt-12 pt-8 border-t-2 border-rose-300">
+      <h2 class="text-2xl font-bold text-gray-900 font-prompt mb-6 flex items-center gap-2">
+        <i class="fa-solid fa-square-poll-vertical text-rose-600"></i>
+        ส่วนประเมินผลการจัดกิจกรรมและการนิเทศออนไลน์
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- LEFT 2 COLS: EVALUATION TABLE (INTERACTIVE INPUT) -->
+        <div class="lg:col-span-2 space-y-6">
+          <div class="bg-white p-5 rounded-xl border border-pink-200 shadow-sm">
+            <div class="flex justify-between items-center border-b border-pink-100 pb-3 mb-4 flex-wrap gap-2">
+              <div>
+                <h3 class="font-bold text-base font-prompt text-gray-950 flex items-center gap-1.5">
+                  <i class="fa-solid fa-clipboard-list text-rose-500"></i>
+                  บันทึกประเมินเชิงสถิติ (คะแนนสมรรถนะนักเรียน 40 คน)
+                </h3>
+                <p class="text-xs text-gray-500 mt-0.5">ระบุจำนวนนักเรียนที่ผ่านการประเมินในแต่ละเกณฑ์ความรอบรู้ (รวมทั้งหมดต้องได้ 40 คน)</p>
+              </div>
+              <button onclick="autoFillPerfect()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs px-2.5 py-1.5 rounded border border-rose-200 font-semibold no-print transition-colors">
+                <i class="fa-solid fa-wand-sparkles mr-1"></i> ค่าเริ่มต้นสมบูรณ์
+              </button>
+            </div>
+
+            <!-- Evaluation Criteria Grid Inputs -->
+            <div class="space-y-4">
+              <!-- Item 1 -->
+              <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-100 obs-row">
+                <div class="flex justify-between items-center flex-wrap gap-2">
+                  <span class="text-xs font-bold text-gray-900">เกณฑ์ที่ 1: ด้านความรู้ (K) เข้าใจแนวทางเป้าหมายและการทำงานเป็นทีม</span>
+                  <span id="k-total-display" class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">ตรวจนับ: 40 คน</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2 mt-2.5">
+                  <div>
+                    <label class="block text-[10px] text-gray-500 mb-0.5">ดีเยี่ยม (3 คะแนน)</label>
+                    <input type="number" id="k-ex" value="25" onchange="calculateMetrics()" class="w-full p-1.5 border border-pink-200 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-rose-500">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-gray-500 mb-0.5">ดี (2 คะแนน)</label>
+                    <input type="number" id="k-good" value="12" onchange="calculateMetrics()" class="w-full p-1.5 border border-pink-200 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-rose-500">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-gray-500 mb-0.5">พอใช้ (1 คะแนน)</label>
+                    <input type="number" id="k-pass" value="3" onchange="calculateMetrics()" class="w-full p-1.5 border border-pink-200 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-rose-500">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-gray-500 mb-0.5">ปรับปรุง (0 คะแนน)</label>
+                    <input type="number" id="k-fail" value="0" onchange="calculateMetrics()" class="w-full p-1.5 border border-pink-200 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-rose-500">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-100 obs-row">
+                <div class="flex justify-between items-center flex-wrap gap-2">
+                  <span class="text-xs font-bold text-gray-900">เกณฑ์ที่ 2: ด้านทักษะกระบวนการ (P) ร่วมมือออกแบบไอเดียสร้างสรรค์กับเพื่อน</span>
+                  <span id="p-total-display" class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">ตรวจนับ: 40 คน</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2 mt-2.5">
+                  <div>
+                    <label class="block text-[10px] text-gray-500 mb-0.5">ดีเยี่ยม (3 คะแนน)</label>
+                    <input type="number" id="p-ex" value="22" onchange="calculateMetrics()" class="w-full p-1.5 border border-pink-200 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-rose-500">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-gray-500 mb-0.5">ดี (2 คะแนน)</label>
+                    <input type="number" id="p-good" value="14" onchange="calculateMetrics()" class="w-full p-1.5 border border-pink-200 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-rose-500">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-gray-500 mb-0.5">พอใช้ (1 คะแนน)</label>
+                    <input type="number" id="p-pass" value="4" onchange="calculateMetrics()" class="w-full p-1.5 border border-pink-200 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-rose-500">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-gray-500 mb-0.5">ปรับปรุง (0 คะแนน)</label>
+                    <input type="number" id="p-fail" value="0" onchange="calculateMetrics()" class="w-full p-1.5 border border-pink-200 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-rose-500">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-100 obs-row">
+                <div class="flex justify-between items-center flex-wrap gap-2">
+                  <span class="text-xs font-bold text-gray-900">เกณฑ์ที่ 3: ด้านเจตคติ (A) มุ่งมั่นเห็นคุณค่าและรับฟังความคิดต่างเชิงสร้างสรรค์</span>
+                  <span id="a-total-display" class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">ตรวจนับ: 40 คน</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2 mt-2.5">
+                  <div>
+                    <label class="block text-[10px] text-gray-500 mb-0.5">ดีเยี่ยม (3 คะแนน)</label>
+                    <input type="number" id="a-ex" value="28" onchange="calculateMetrics()" class="w-full p-1.5 border border-pink-200 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-rose-500">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-gray-500 mb-0.5">ดี (2 คะแนน)</label>
+                    <input type="number" id="a-good" value="10" onchange="calculateMetrics()" class="w-full p-1.5 border border-pink-200 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-rose-500">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-gray-500 mb-0.5">พอใช้ (1 คะแนน)</label>
+                    <input type="number" id="a-pass" value="2" onchange="calculateMetrics()" class="w-full p-1.5 border border-pink-200 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-rose-500">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-gray-500 mb-0.5">ปรับปรุง (0 คะแนน)</label>
+                    <input type="number" id="a-fail" value="0" onchange="calculateMetrics()" class="w-full p-1.5 border border-pink-200 rounded text-xs text-center focus:outline-none focus:ring-1 focus:ring-rose-500">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TEACHER'S SELF REFLECTION FORM -->
+          <div class="bg-white p-5 rounded-xl border border-pink-200 shadow-sm obs-row">
+            <h3 class="font-bold text-base font-prompt text-gray-950 border-b border-pink-100 pb-3 mb-4 flex items-center gap-1.5">
+              <i class="fa-solid fa-notes-medical text-rose-500"></i>
+              บันทึกหลังการจัดกิจกรรมของครูแนะแนว (Self-Reflection)
+            </h3>
+            <div class="space-y-4">
+              <div>
+                <label for="ref-success" class="block text-xs font-bold text-gray-700 mb-1">1. ผลสำเร็จของการจัดกิจกรรมการแนะแนว:</label>
+                <textarea id="ref-success" rows="3" class="w-full p-3 border border-pink-100 rounded-lg text-sm focus:ring-1 focus:ring-rose-500 outline-none text-justify"
+                  placeholder="เช่น นักเรียนมีความตื่นตัวและสามารถจัดกลุ่มออกแบบแนวคิดเป้าหมายความฝันได้สอดรับกับแนวคิดทักษะการทำงานเป็นทีมในอนาคตได้อย่างดีเยี่ยม...">นักเรียนร้อยละ 90 มีความเข้าใจในเรื่องทักษะการทำงานร่วมกันเป็นทีมในศตวรรษที่ 21 สามารถจับกลุ่มเพื่อแบ่งปันบทบาทหน้าที่และแนะแนวคุณค่าของจุดแข็งส่วนตนผ่านการร่วมมืออบคุกกี้ความฝันให้เห็นเป็นรูปธรรม</textarea>
+              </div>
+              <div>
+                <label for="ref-problem" class="block text-xs font-bold text-gray-700 mb-1">2. ปัญหา อุปสรรค และข้อค้นพบเพิ่มเติม:</label>
+                <textarea id="ref-problem" rows="3" class="w-full p-3 border border-pink-100 rounded-lg text-sm focus:ring-1 focus:ring-rose-500 outline-none text-justify"
+                  placeholder="เช่น นักเรียนบางคนยังมีพฤติกรรมเหนียมอายในการแสดงความคิดเห็นเรื่องการกำหนดทิศทางอนาคต...">นักเรียนกลุ่มเล็กประมาณ 2-3 คน ยังไม่กล้าแสดงเป้าหมายชีวิตเด่นชัดเนื่องจากความกังวลในตัวเลือกอาชีพ ครูจึงต้องเข้าให้คำปรึกษาแนะแนวทางเพิ่มขึ้นเป็นรายบุคคลเพื่อสร้างความมั่นใจในตนเอง</textarea>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="ref-status" class="block text-xs font-bold text-gray-700 mb-1">3. สถานะการส่งมอบสถิติ:</label>
+                  <select id="ref-status" class="w-full p-2.5 border border-pink-100 rounded-lg text-sm focus:ring-1 focus:ring-rose-500 outline-none bg-white font-semibold text-rose-700">
+                    <option value="สำเร็จสมบูรณ์">สำเร็จและประมวลผลออนไลน์แล้ว</option>
+                    <option value="รอดำเนินการ">รอยืนยันสถิติท้ายคาบ</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="ref-sign" class="block text-xs font-bold text-gray-700 mb-1">ลายเซ็นครูผู้สอนแนะแนว (จำลองดิจิทัล):</label>
+                  <input type="text" id="ref-sign" value="วัชรพล ศรีราช" class="w-full p-2 border-b border-pink-300 rounded-lg text-sm focus:ring-1 focus:ring-rose-500 outline-none text-center font-bold text-rose-800">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 1 COL: EVALUATION OUTPUTS, SUPERVISOR LOG -->
+        <div class="space-y-6">
+
+          <!-- REALTIME METRICS RESULT PANEL -->
+          <div class="bg-gradient-to-br from-pink-50 to-rose-100/50 p-5 rounded-xl border border-pink-200">
+            <h3 class="font-bold text-sm font-prompt text-rose-950 mb-3 border-b border-rose-200 pb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-square-poll-vertical"></i> ผลประมวลสัมฤทธิ์กลุ่มผู้เรียนแนะแนว
+            </h3>
+            <div class="space-y-4">
+              <div class="bg-white p-3.5 rounded-lg border border-pink-100 text-center shadow-xs">
+                <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wide">คะแนนผ่านเกณฑ์เฉลี่ยสะสม (GPA-G)</span>
+                <span id="score-average-display" class="block text-3xl font-extrabold text-rose-600 font-prompt mt-1">2.63</span>
+                <span id="score-grade-display" class="inline-block text-xs font-bold bg-pink-100 text-pink-800 px-3 py-1 rounded-full mt-1.5">ระดับคุณภาพ: ดีเยี่ยม</span>
+              </div>
+
+              <!-- Mini distribution view -->
+              <div class="space-y-2 text-xs text-gray-700">
+                <p class="font-bold border-b border-pink-100 pb-1">รายละเอียดสัดส่วนผู้เข้าร่วมกลุ่ม:</p>
+                <div class="flex justify-between">
+                  <span>ผู้ผ่านการประเมินรวม:</span>
+                  <span id="total-validated" class="font-bold text-rose-700">40 / 40 คน</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>กลุ่มพัฒนาการด้านบวก (K+P+Aดีเยี่ยม):</span>
+                  <span id="top-performers" class="font-bold text-emerald-600">75 คน</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>สถานะการคำนวณ:</span>
+                  <span id="validation-status" class="font-bold text-emerald-600"><i class="fa-solid fa-circle-check"></i> ข้อมูลถูกต้องสมบูรณ์</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUPERVISOR EVALUATION LOG (สำหรับศึกษานิเทศก์/หัวหน้ากลุ่มงาน) -->
+          <div class="bg-white p-5 rounded-xl border border-pink-200 shadow-sm obs-row">
+            <h3 class="font-bold text-sm font-prompt text-gray-950 border-b border-pink-100 pb-2 mb-3 flex items-center gap-1.5">
+              <i class="fa-solid fa-shield-halved text-rose-500"></i>
+              ส่วนการนิเทศกิจกรรมแนะแนว (สำหรับผู้บังคับบัญชา)
+            </h3>
+            <div class="space-y-3">
+              <div>
+                <label for="sup-status" class="block text-[11px] font-bold text-gray-600 mb-0.5">ผลการตรวจนิเทศแผนแนะแนว:</label>
+                <select id="sup-status" class="w-full p-2 border border-pink-100 rounded text-xs focus:ring-1 focus:ring-rose-500 outline-none bg-white font-semibold">
+                  <option value="ยอดเยี่ยมสอดคล้อง">อนุมัติใช้จัดกิจกรรมเชิงรุก (เหมาะสมมาก)</option>
+                  <option value="ผ่านและแนะนำ">อนุมัติโดยมีข้อแนะนำเพิ่มเติม</option>
+                  <option value="ต้องปรับปรุงเพิ่มเติม">ส่งกลับเพื่อพัฒนาทักษะเพิ่มเติม</option>
+                </select>
+              </div>
+              <div>
+                <label for="sup-comment" class="block text-[11px] font-bold text-gray-600 mb-0.5">ข้อคิดเห็นหรือข้อเสนอแนะแนะแนว:</label>
+                <textarea id="sup-comment" rows="3" class="w-full p-2 border border-pink-100 rounded text-xs focus:ring-1 focus:ring-rose-500 outline-none text-justify"
+                  placeholder="เช่น เป็นแผนที่มีการประยุกต์ใช้แพลตฟอร์มอย่างเหมาะสม สนับสนุนการทำงานเป็นกลุ่มของเด็กวัยรุ่น ม.3...">แผนการสอนมีความคิดสร้างสรรค์ดีเยี่ยม นำแนวคิดคุกกี้อบอนาคตและทักษะแห่งอนาคตมาบูรณาการเข้าด้วยกันได้อย่างสมบูรณ์ มีการประเมินเชิงตัวเลขประมวลผลชัดเจน เหมาะสำหรับนำไปขยายผลในระดับสพม.</textarea>
+              </div>
+              <div>
+                <label for="sup-sign" class="block text-[11px] font-bold text-gray-600 mb-0.5">ชื่อ-สกุล ผู้นิเทศ/หัวหน้ากลุ่มงานแนะแนว:</label>
+                <input type="text" id="sup-sign" value="ดร.สมชาย ใจดี" class="w-full p-2 border-b border-pink-300 rounded text-xs text-center font-bold text-rose-800 focus:ring-1 focus:ring-rose-500 outline-none">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="text-center py-8 text-xs text-rose-800/80 container mx-auto max-w-5xl no-print">
+    <p class="font-bold">© 2026 HONGSON THE ONE - ระบบบริหารจัดการและพัฒนาแผนการแนะแนวดิจิทัลเชิงปฏิบัติการ</p>
+    <p class="mt-1">พัฒนาร่วมกับโรงเรียนพญาลอวิทยาคม เพื่อยกระดับสมรรถนะผู้เรียนในศตวรรษที่ 21</p>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT
+       ========================================== -->
+  <script>
+    // System Config
+    const PLAN_CONFIG = {
+      enableOnlineSubmission: false,
+      gradeTarget: "มัธยมศึกษาปีที่ 3",
+      schoolName: "พญาลอวิทยาคม",
+      teacherName: "นายวัชรพล ศรีราช",
+      targetTotalStudents: 40
+    };
+
+    // Timer Logic
+    let timerInterval = null;
+    let timeRemaining = 60 * 60; // default 60 mins in seconds
+    let initialDurationSec = 60 * 60;
+    let isPaused = true;
+
+    const timerDisplay = document.getElementById('timer-display');
+    const timerStatus = document.getElementById('timer-status');
+    const timeSlider = document.getElementById('time-slider');
+    const sliderValLabel = document.getElementById('slider-val');
+
+    const btnStart = document.getElementById('btn-start');
+    const btnPause = document.getElementById('btn-pause');
+    const btnReset = document.getElementById('btn-reset');
+
+    // Update time from slider
+    timeSlider.addEventListener('input', (e) => {
+      const selectedMinutes = parseInt(e.target.value, 10);
+      sliderValLabel.textContent = `${selectedMinutes} นาที`;
+      if (isPaused) {
+        timeRemaining = selectedMinutes * 60;
+        initialDurationSec = selectedMinutes * 60;
+        updateTimerDisplay();
+      }
+    });
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeRemaining / 60);
+      const seconds = timeRemaining % 60;
+      timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      if (isPaused) {
+        isPaused = false;
+        btnStart.disabled = true;
+        btnPause.disabled = false;
+        timerStatus.textContent = "กำลังดำเนินการจัดกิจกรรมแนะแนวออนไลน์";
+        timerStatus.className = "text-xs text-emerald-300 font-bold uppercase tracking-wide animate-pulse";
+
+        timerInterval = setInterval(() => {
+          if (timeRemaining > 0) {
+            timeRemaining--;
+            updateTimerDisplay();
+            checkStepHighlight();
+          } else {
+            clearInterval(timerInterval);
+            timerStatus.textContent = "เสร็จสิ้นกิจกรรมแนะแนวประจำคาบเรียนแล้ว!";
+            timerStatus.className = "text-xs text-yellow-300 font-bold uppercase tracking-wide";
+            isPaused = true;
+            btnStart.disabled = false;
+            btnPause.disabled = true;
+            Swal.fire({
+              title: 'เสร็จสิ้นเวลาจัดกิจกรรม!',
+              text: 'หมดคาบเรียนกิจกรรมแนะแนวแล้ว อย่าลืมสรุปสะท้อนคิดความฝันของเด็กๆ นะคะ 🍪',
+              icon: 'success',
+              confirmButtonText: 'รับทราบ',
+              confirmButtonColor: '#f43f5e'
+            });
+          }
+        }, 1000);
+      }
+    }
+
+    function pauseTimer() {
+      if (!isPaused) {
+        isPaused = true;
+        clearInterval(timerInterval);
+        btnStart.disabled = false;
+        btnPause.disabled = true;
+        timerStatus.textContent = "หยุดเวลาจัดกิจกรรมชั่วคราว";
+        timerStatus.className = "text-xs text-amber-200 font-bold uppercase tracking-wide";
+      }
+    }
+
+    function resetTimer() {
+      isPaused = true;
+      clearInterval(timerInterval);
+      btnStart.disabled = false;
+      btnPause.disabled = true;
+      const selectedMinutes = parseInt(timeSlider.value, 10);
+      timeRemaining = selectedMinutes * 60;
+      initialDurationSec = selectedMinutes * 60;
+      updateTimerDisplay();
+      timerStatus.textContent = "เตรียมความพร้อมพร้อมจัดกิจกรรม";
+      timerStatus.className = "text-xs text-rose-200 mt-1 uppercase tracking-wide";
+      
+      // Reset steps highlight
+      document.querySelectorAll('.step-card').forEach(card => {
+        card.classList.remove('bg-rose-50/70', 'ring-2', 'ring-rose-400');
+      });
+    }
+
+    // Highlight lesson step based on elapsed time ratio
+    function checkStepHighlight() {
+      const elapsed = initialDurationSec - timeRemaining;
+      const pct = (elapsed / initialDurationSec) * 100;
+      
+      document.querySelectorAll('.step-card').forEach(card => {
+        card.classList.remove('bg-rose-50/70', 'ring-2', 'ring-rose-400');
+      });
+
+      // Highlight corresponding card
+      if (pct < 17) { // Step 1: 10 mins of 60 mins is ~16.6%
+        highlightCard(1);
+      } else if (pct >= 17 && pct < 75) { // Step 2: 35 mins is ~58.3%
+        highlightCard(2);
+      } else { // Step 3: 15 mins is ~25%
+        highlightCard(3);
+      }
+    }
+
+    function highlightCard(stepNum) {
+      const card = document.querySelector(`.step-card[data-step="${stepNum}"]`);
+      if (card) {
+        card.classList.add('bg-rose-50/70', 'ring-2', 'ring-rose-400');
+      }
+    }
+
+    // Interactive Step Checkboxes trigger sweet message
+    document.querySelectorAll('.step-checkbox').forEach(chk => {
+      chk.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          Swal.fire({
+            title: 'อบคุกกี้สำเร็จไปอีกขั้น!',
+            text: 'ทำกิจกรรมขั้นตอนนี้สำเร็จลุล่วงแล้ว มุ่งหน้าสู่เป้าหมายต่อไป',
+            icon: 'info',
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 2000,
+            timerProgressBar: true
+          });
+        }
+      });
+    });
+
+    // Auto calculate student metrics
+    function calculateMetrics() {
+      const kEx = parseInt(document.getElementById('k-ex').value) || 0;
+      const kGood = parseInt(document.getElementById('k-good').value) || 0;
+      const kPass = parseInt(document.getElementById('k-pass').value) || 0;
+      const kFail = parseInt(document.getElementById('k-fail').value) || 0;
+
+      const pEx = parseInt(document.getElementById('p-ex').value) || 0;
+      const pGood = parseInt(document.getElementById('p-good').value) || 0;
+      const pPass = parseInt(document.getElementById('p-pass').value) || 0;
+      const pFail = parseInt(document.getElementById('p-fail').value) || 0;
+
+      const aEx = parseInt(document.getElementById('a-ex').value) || 0;
+      const aGood = parseInt(document.getElementById('a-good').value) || 0;
+      const aPass = parseInt(document.getElementById('a-pass').value) || 0;
+      const aFail = parseInt(document.getElementById('a-fail').value) || 0;
+
+      const totalK = kEx + kGood + kPass + kFail;
+      const totalP = pEx + pGood + pPass + pFail;
+      const totalA = aEx + aGood + aPass + aFail;
+
+      document.getElementById('k-total-display').textContent = `ตรวจนับ: ${totalK} คน`;
+      document.getElementById('p-total-display').textContent = `ตรวจนับ: ${totalP} คน`;
+      document.getElementById('a-total-display').textContent = `ตรวจนับ: ${totalA} คน`;
+
+      const validationStatus = document.getElementById('validation-status');
+      
+      if (totalK !== PLAN_CONFIG.targetTotalStudents || totalP !== PLAN_CONFIG.targetTotalStudents || totalA !== PLAN_CONFIG.targetTotalStudents) {
+        validationStatus.innerHTML = `<span class="text-rose-600"><i class="fa-solid fa-triangle-exclamation"></i> สถิติไม่ตรงเป้า (ต้องการห้องเรียนละ ${PLAN_CONFIG.targetTotalStudents} คน)</span>`;
+        validationStatus.className = "font-bold";
+        return;
+      } else {
+        validationStatus.innerHTML = `<span class="text-emerald-600"><i class="fa-solid fa-circle-check"></i> ข้อมูลถูกต้องครบสมบูรณ์</span>`;
+        validationStatus.className = "font-bold";
+      }
+
+      // Calculate simple weighted GPA-G (max is 3.0)
+      const sumK = (kEx * 3) + (kGood * 2) + (kPass * 1) + (kFail * 0);
+      const sumP = (pEx * 3) + (pGood * 2) + (pPass * 1) + (pFail * 0);
+      const sumA = (aEx * 3) + (aGood * 2) + (aPass * 1) + (aFail * 0);
+
+      const avgK = sumK / PLAN_CONFIG.targetTotalStudents;
+      const avgP = sumP / PLAN_CONFIG.targetTotalStudents;
+      const avgA = sumA / PLAN_CONFIG.targetTotalStudents;
+
+      const finalAvg = (avgK + avgP + avgA) / 3;
+      document.getElementById('score-average-display').textContent = finalAvg.toFixed(2);
+
+      const gradeDisplay = document.getElementById('score-grade-display');
+      if (finalAvg >= 2.5) {
+        gradeDisplay.textContent = "ระดับคุณภาพ: ดีเยี่ยม";
+        gradeDisplay.className = "inline-block text-xs font-bold bg-pink-100 text-pink-800 px-3 py-1 rounded-full mt-1.5";
+      } else if (finalAvg >= 2.0) {
+        gradeDisplay.textContent = "ระดับคุณภาพ: ดีมาก";
+        gradeDisplay.className = "inline-block text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full mt-1.5";
+      } else if (finalAvg >= 1.0) {
+        gradeDisplay.textContent = "ระดับคุณภาพ: ผ่านเกณฑ์";
+        gradeDisplay.className = "inline-block text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full mt-1.5";
+      } else {
+        gradeDisplay.textContent = "ระดับคุณภาพ: ควรได้รับการพัฒนาเชิงบวก";
+        gradeDisplay.className = "inline-block text-xs font-bold bg-rose-100 text-rose-800 px-3 py-1 rounded-full mt-1.5";
+      }
+
+      document.getElementById('total-validated').textContent = `${PLAN_CONFIG.targetTotalStudents} / ${PLAN_CONFIG.targetTotalStudents} คน`;
+      document.getElementById('top-performers').textContent = `${kEx + pEx + aEx} คะแนนยอดเยี่ยมรวม`;
+    }
+
+    function autoFillPerfect() {
+      document.getElementById('k-ex').value = 30;
+      document.getElementById('k-good').value = 8;
+      document.getElementById('k-pass').value = 2;
+      document.getElementById('k-fail').value = 0;
+
+      document.getElementById('p-ex').value = 28;
+      document.getElementById('p-good').value = 10;
+      document.getElementById('p-pass').value = 2;
+      document.getElementById('p-fail').value = 0;
+
+      document.getElementById('a-ex').value = 32;
+      document.getElementById('a-good').value = 6;
+      document.getElementById('a-pass').value = 2;
+      document.getElementById('a-fail').value = 0;
+
+      calculateMetrics();
+
+      Swal.fire({
+        title: 'อัปเดตค่าสถิติเริ่มต้นแล้ว!',
+        text: 'ปรับจำนวนข้อมูลนักเรียน 40 คน ในระบบให้เป็นสัดส่วนประสิทธิภาพดีเยี่ยม',
+        icon: 'success',
+        timer: 1500,
+        showConfirmButton: false
+      });
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // AI suggestion engine simulation
+    function generateRefSuggestion() {
+      const concept = document.getElementById('concept-input').value.trim() || "การทำงานเป็นทีมและช่วยเหลือกัน";
+      const box = document.getElementById('ai-suggestion-box');
+      box.classList.remove('hidden');
+
+      const template = `💡 <strong>บทเรียนสะท้อนคิดครูผู้สอน:</strong> ในชั่วโมงเรียนนี้ ครูได้แนะแนวนักเรียนชั้น ม.3 พญาลอวิทยาคม โดยใช้ธีมการคิดและทำงานร่วมกันเหมือน 'การอบคุกกี้ชิ้นพิเศษ' เด็กๆ ได้เข้าใจว่าความสำเร็จและความอบอุ่นของความสัมพันธ์ไม่ได้ขึ้นอยู่กับส่วนผสมชนิดเดียว แต่เกิดจากการเกื้อหนุนประสานพลังของบทบาทหน้าที่ที่หลากหลาย นักเรียนที่ชอบความท้าทายแบบ "${concept}" สามารถจับคู่กับเพื่อนเพื่อขับเคลื่อนผลงานชิ้นเอกจากเตาอบความคิดนี้ไปพัฒนาท้องถิ่นและโรงเรียนต่อไป`;
+      
+      box.innerHTML = template;
+    }
+
+    // ==========================================
+    // FALLING & DANCING COOKIE CANVAS LOGIC
+    // ==========================================
+    const canvas = document.getElementById('cookie-canvas');
+    const ctx = canvas.getContext('2d');
+    let animationId;
+    let particles = [];
+    let showCookies = true;
+
+    // Adjust canvas size
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const cookieTypes = ['🍪', '🧁', '🍩', '🍬', '✨', '💖'];
+
+    class CookieParticle {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * canvas.height; // start at random heights initially
+      }
+
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = -50;
+        this.size = Math.random() * 20 + 15; // emoji font size
+        this.speedY = Math.random() * 1.5 + 0.8;
+        this.speedX = Math.sin(Math.random() * Math.PI * 2) * 0.5;
+        this.rotation = Math.random() * 360;
+        this.rotationSpeed = (Math.random() - 0.5) * 1.5;
+        this.char = cookieTypes[Math.floor(Math.random() * cookieTypes.length)];
+        this.opacity = Math.random() * 0.4 + 0.3; // subtle opacity so it doesn't distract reading
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        this.rotation += this.rotationSpeed;
+
+        if (this.y > canvas.height + 50) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.font = `${this.size}px Arial`;
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.rotation * Math.PI) / 180);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(this.char, 0, 0);
+        ctx.restore();
+      }
+    }
+
+    // Initialize particles
+    function initCookies() {
+      particles = [];
+      const particleCount = Math.min(Math.floor(window.innerWidth / 30), 40);
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new CookieParticle());
+      }
+    }
+
+    function animateCookies() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (showCookies) {
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        animationId = requestAnimationFrame(animateCookies);
+      }
+    }
+
+    // Toggle button handler
+    const toggleBtn = document.getElementById('toggle-cookies');
+    const toggleEmoji = document.getElementById('cookie-status-emoji');
+    const toggleText = document.getElementById('cookie-status-text');
+
+    toggleBtn.addEventListener('click', () => {
+      showCookies = !showCookies;
+      if (showCookies) {
+        toggleEmoji.textContent = '🍪';
+        toggleText.textContent = 'หยุดคุกกี้ดิ้น';
+        canvas.style.display = 'block';
+        initCookies();
+        animateCookies();
+      } else {
+        toggleEmoji.textContent = '🧁';
+        toggleText.textContent = 'เปิดคุกกี้ดิ้น';
+        canvas.style.display = 'none';
+        cancelAnimationFrame(animationId);
+      }
+    });
+
+    // On window load
+    window.onload = function() {
+      // Calculate initial metrics
+      calculateMetrics();
+      
+      // Start cookies animation
+      initCookies();
+      animateCookies();
+    };
+  </script>
+</body>
+
+</html>
